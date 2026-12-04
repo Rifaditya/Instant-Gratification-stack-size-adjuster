@@ -29,9 +29,7 @@ dependencies {
 
     // Optional GUI Dependencies (compile-only required, runtime-optional for players)
     compileOnly "dev.isxander:yet-another-config-lib:3.9.5+26.2-fabric"
-    runtimeOnly "dev.isxander:yet-another-config-lib:3.9.5+26.2-fabric"
     compileOnly "com.terraformersmc:modmenu:18.0.0-beta.1"
-    runtimeOnly "com.terraformersmc:modmenu:18.0.0-beta.1"
 }
 
 processResources {
