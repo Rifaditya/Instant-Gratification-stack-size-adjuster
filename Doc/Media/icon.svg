@@ -1,22 +1,12 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 128 128">
-  <!-- IG: Stack Size Adjuster | Dasik Studio Vector Icon -->
+  <!-- IG: Stack Size Adjuster | Dasik Studio Keyword Icon -->
   <rect width="128" height="128" fill="#2A2C2E"/>
+  <rect x="7" y="7" width="114" height="114" rx="12" fill="none" stroke="#35383C" stroke-width="3"/>
   
-  <!-- Isometric 3-layer stack blocks -->
-  <!-- Bottom slab -->
-  <polygon points="64,76 102,90 64,104 26,90" fill="#A7AFB9"/>
-  <polygon points="26,90 64,104 64,112 26,98" fill="#A7AFB9" opacity="0.75"/>
-  <polygon points="102,90 64,104 64,112 102,98" fill="#FFFFFF" opacity="0.75"/>
-  <!-- Middle slab -->
-  <polygon points="64,58 102,72 64,86 26,72" fill="#FFFFFF" opacity="0.9"/>
-  <polygon points="26,72 64,86 64,93 26,79" fill="#A7AFB9"/>
-  <polygon points="102,72 64,86 64,93 102,79" fill="#FFFFFF"/>
-  <!-- Top slab -->
-  <polygon points="64,40 102,54 64,68 26,54" fill="#FFFFFF"/>
-  <polygon points="26,54 64,68 64,75 26,61" fill="#A7AFB9"/>
-  <polygon points="102,54 64,68 64,75 102,61" fill="#FFFFFF"/>
-  <!-- Upward expansion arrow -->
-  <polygon points="64,14 78,28 70,28 70,38 58,38 58,28 50,28" fill="#FFFFFF"/>
-
+  <!-- Collection prefix pill -->
+  <rect x="34" y="18" width="60" height="22" rx="4" fill="#D0D6DF"/>
+  <text x="64" y="34" text-anchor="middle" font-family="'Segoe UI', 'Arial Black', Arial, sans-serif" font-weight="900" font-size="14" letter-spacing="1.5" fill="#2A2C2E">IG:</text>
+  <text x="64" y="85" text-anchor="middle" font-family="'Segoe UI', 'Arial Black', Arial, sans-serif" font-weight="900" font-size="25" letter-spacing="-0.8" fill="#FFFFFF">STACK</text>
+  <rect x="26" y="108" width="76" height="3.5" rx="1.5" fill="#A7AFB9" opacity="0.6"/>
 </svg>
