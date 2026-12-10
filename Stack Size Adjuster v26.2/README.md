@@ -67,7 +67,7 @@ Change stack size limits using `/gamerule` in-game or via the config GUI:
 ## 📜 Credits & License
 
 - **Architect**: Dasik (Rifaditya)
-- **License**: GPLv3
+- **License**: [DSRL v1.0](https://rifaditya.github.io/DSRL/license.html)
 - **Sources**: [GitHub Repo](https://github.com/Rifaditya/Instant-Gratification-stack-size-adjuster)
 
 ---

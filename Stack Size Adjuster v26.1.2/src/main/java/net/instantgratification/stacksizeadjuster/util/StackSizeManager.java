@@ -1,4 +1,3 @@
-// Copyright (C) 2026 Dasik (Rifaditya) | GNU GPLv3
 package net.instantgratification.stacksizeadjuster.util;
 
 import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;

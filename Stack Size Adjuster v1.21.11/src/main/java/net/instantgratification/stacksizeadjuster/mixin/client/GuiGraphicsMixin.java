@@ -1,4 +1,3 @@
-// Copyright (C) 2026 Dasik (Rifaditya) | GNU GPLv3
 package net.instantgratification.stacksizeadjuster.mixin.client;
 
 import net.instantgratification.stacksizeadjuster.util.ItemCountRenderer;
