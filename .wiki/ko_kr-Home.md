@@ -1,6 +1,6 @@
 # Instant Gratification: Stack Size Adjuster Wiki
 
-![Minecraft 26.2](https://img.shields.io/badge/Minecraft-26.2-brightgreen.svg) ![Fabric Loader](https://img.shields.io/badge/Fabric-0.19.1+-blue.svg) ![License GPLv3](https://img.shields.io/badge/License-GPLv3-orange.svg) ![DasikLibrary](https://img.shields.io/badge/DasikLibrary-1.8.3-purple.svg)
+![Minecraft 26.2](https://img.shields.io/badge/Minecraft-26.2-brightgreen.svg) ![Fabric Loader](https://img.shields.io/badge/Fabric-0.19.1+-blue.svg) [![License: DSRL v1.0](https://img.shields.io/badge/License-DSRL%20v1.0-blue.svg)](https://rifaditya.github.io/DSRL/license.html) ![DasikLibrary](https://img.shields.io/badge/DasikLibrary-1.8.3-purple.svg)
 
 **Instant Gratification: Stack Size Adjuster** 공식 백과사전 문서에 오신 것을 환영합니다. 이 Minecraft Fabric 모드는 서버 관리자와 플레이어가 세 가지 자연 범주(64개 스택, 16개 스택 및 스택 불가능 아이템)에 걸쳐 아이템 스택 크기를 NBT 팽창 없이 극단적인 수치까지 동적으로 구성할 수 있도록 지원하며, 보관함 드롭 최적화 및 오버플로 방지 기능을 제공합니다.
 
@@ -49,4 +49,4 @@
 
 ## 📜 저작권 및 귀속
 
-**Dasik (Rifaditya)** 개발 | **GNU General Public License v3.0 (GPLv3)** 라이선스.
+**Dasik (Rifaditya)** 개발 | **Dasik Source-on-Request License (DSRL v1.0)** 라이선스.

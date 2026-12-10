@@ -1,6 +1,6 @@
 # Instant Gratification: Stack Size Adjuster Wiki
 
-![Minecraft 26.2](https://img.shields.io/badge/Minecraft-26.2-brightgreen.svg) ![Fabric Loader](https://img.shields.io/badge/Fabric-0.19.1+-blue.svg) ![License GPLv3](https://img.shields.io/badge/License-GPLv3-orange.svg) ![DasikLibrary](https://img.shields.io/badge/DasikLibrary-1.8.3-purple.svg)
+![Minecraft 26.2](https://img.shields.io/badge/Minecraft-26.2-brightgreen.svg) ![Fabric Loader](https://img.shields.io/badge/Fabric-0.19.1+-blue.svg) [![License: DSRL v1.0](https://img.shields.io/badge/License-DSRL%20v1.0-blue.svg)](https://rifaditya.github.io/DSRL/license.html) ![DasikLibrary](https://img.shields.io/badge/DasikLibrary-1.8.3-purple.svg)
 
 Willkommen zur offiziellen enzyklopädischen Dokumentation von **Instant Gratification: Stack Size Adjuster**. Diese Fabric-Mod für Minecraft ermöglicht es Server-Administratoren und Spielern, die Stapelgrößen von Gegenständen über drei natürliche Kategorien hinweg (64er-, 16er- und nicht stapelbare Gegenstände) dynamisch auf extreme Werte anzupassen – völlig ohne NBT-Aufblähung und mit integrierter Drop-Optimierung und Überlaufschutz.
 
@@ -49,4 +49,4 @@ Willkommen zur offiziellen enzyklopädischen Dokumentation von **Instant Gratifi
 
 ## 📜 Urheberrecht & Lizenz
 
-Entwickelt von **Dasik (Rifaditya)** unter der **GNU General Public License v3.0 (GPLv3)**.
+Entwickelt von **Dasik (Rifaditya)** unter der **Dasik Source-on-Request License (DSRL v1.0)**.

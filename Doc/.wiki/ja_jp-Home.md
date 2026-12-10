@@ -1,6 +1,6 @@
 # Instant Gratification: Stack Size Adjuster Wiki
 
-![Minecraft 26.2](https://img.shields.io/badge/Minecraft-26.2-brightgreen.svg) ![Fabric Loader](https://img.shields.io/badge/Fabric-0.19.1+-blue.svg) ![License GPLv3](https://img.shields.io/badge/License-GPLv3-orange.svg) ![DasikLibrary](https://img.shields.io/badge/DasikLibrary-1.8.3-purple.svg)
+![Minecraft 26.2](https://img.shields.io/badge/Minecraft-26.2-brightgreen.svg) ![Fabric Loader](https://img.shields.io/badge/Fabric-0.19.1+-blue.svg) [![License: DSRL v1.0](https://img.shields.io/badge/License-DSRL%20v1.0-blue.svg)](https://rifaditya.github.io/DSRL/license.html) ![DasikLibrary](https://img.shields.io/badge/DasikLibrary-1.8.3-purple.svg)
 
 **Instant Gratification: Stack Size Adjuster** の公式百科事典ドキュメントへようこそ。この Minecraft Fabric MOD は、サーバー管理者およびプレイヤーが、3 つの自然なカテゴリ（64 スタック、16 スタック、スタック不可アイテム）にわたるアイテムスタック制限を NBT 肥大化なしで動的に極限値までカスタマイズできるようにし、コンテナドロップの最適化とオーバーフロー保護機能を提供します。
 
@@ -49,4 +49,4 @@
 
 ## 📜 著作権と帰属
 
-**Dasik (Rifaditya)** により **GNU General Public License v3.0 (GPLv3)** のもとで開発されています。
+**Dasik (Rifaditya)** により **Dasik Source-on-Request License (DSRL v1.0)** のもとで開発されています。

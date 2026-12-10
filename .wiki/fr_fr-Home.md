@@ -1,6 +1,6 @@
 # Instant Gratification: Stack Size Adjuster Wiki
 
-![Minecraft 26.2](https://img.shields.io/badge/Minecraft-26.2-brightgreen.svg) ![Fabric Loader](https://img.shields.io/badge/Fabric-0.19.1+-blue.svg) ![License GPLv3](https://img.shields.io/badge/License-GPLv3-orange.svg) ![DasikLibrary](https://img.shields.io/badge/DasikLibrary-1.8.3-purple.svg)
+![Minecraft 26.2](https://img.shields.io/badge/Minecraft-26.2-brightgreen.svg) ![Fabric Loader](https://img.shields.io/badge/Fabric-0.19.1+-blue.svg) [![License: DSRL v1.0](https://img.shields.io/badge/License-DSRL%20v1.0-blue.svg)](https://rifaditya.github.io/DSRL/license.html) ![DasikLibrary](https://img.shields.io/badge/DasikLibrary-1.8.3-purple.svg)
 
 Bienvenue dans la documentation encyclopédique officielle de **Instant Gratification: Stack Size Adjuster**. Ce mod Fabric pour Minecraft permet aux administrateurs de serveur et aux joueurs de personnaliser dynamiquement la taille des piles d'objets selon trois catégories naturelles (objets empilables par 64, par 16 et non empilables) jusqu'à des quantités extrêmes sans gonflement NBT, tout en fournissant une optimisation des drops et une protection contre les débordements.
 
@@ -49,4 +49,4 @@ Bienvenue dans la documentation encyclopédique officielle de **Instant Gratific
 
 ## 📜 Droits d'auteur & Licence
 
-Développé par **Dasik (Rifaditya)** sous licence **GNU General Public License v3.0 (GPLv3)**.
+Développé par **Dasik (Rifaditya)** sous licence **Dasik Source-on-Request License (DSRL v1.0)**.

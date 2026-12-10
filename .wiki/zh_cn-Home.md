@@ -1,6 +1,6 @@
 # Instant Gratification: Stack Size Adjuster Wiki
 
-![Minecraft 26.2](https://img.shields.io/badge/Minecraft-26.2-brightgreen.svg) ![Fabric Loader](https://img.shields.io/badge/Fabric-0.19.1+-blue.svg) ![License GPLv3](https://img.shields.io/badge/License-GPLv3-orange.svg) ![DasikLibrary](https://img.shields.io/badge/DasikLibrary-1.8.3-purple.svg)
+![Minecraft 26.2](https://img.shields.io/badge/Minecraft-26.2-brightgreen.svg) ![Fabric Loader](https://img.shields.io/badge/Fabric-0.19.1+-blue.svg) [![License: DSRL v1.0](https://img.shields.io/badge/License-DSRL%20v1.0-blue.svg)](https://rifaditya.github.io/DSRL/license.html) ![DasikLibrary](https://img.shields.io/badge/DasikLibrary-1.8.3-purple.svg)
 
 欢迎查阅 **Instant Gratification: Stack Size Adjuster** 官方百科文档。本 Minecraft Fabric 模组赋予服务器管理员和玩家动态自定义物品堆叠上限的能力，覆盖三大自然类别（64 堆叠、16 堆叠及不可堆叠物品），支持超大数值且绝不膨胀 NBT 数据，同时提供容器掉落物优化与溢出保护机制。
 
@@ -49,4 +49,4 @@
 
 ## 📜 版权与归属
 
-由 **Dasik (Rifaditya)** 基于 **GNU 通用公共许可证第 3 版 (GPLv3)** 开发。
+由 **Dasik (Rifaditya)** 基于 **Dasik Source-on-Request License (DSRL v1.0)** 开发。

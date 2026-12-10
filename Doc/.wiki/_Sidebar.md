@@ -299,4 +299,4 @@
 
 ### 📜 Attribution
 * **Author**: Dasik (Rifaditya)
-* **License**: GPL-3.0-or-later
+* **License**: [Dasik Source-on-Request License (DSRL v1.0)](https://rifaditya.github.io/DSRL/license.html)
