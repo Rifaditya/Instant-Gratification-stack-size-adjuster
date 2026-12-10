@@ -84,7 +84,9 @@ public class StackSizeManager {
             if (server != null) {
                 StackSizeLimitSyncPayload payload = new StackSizeLimitSyncPayload(l64, l16, l1);
                 for (ServerPlayer player : server.getPlayerList().getPlayers()) {
-                    ServerPlayNetworking.send(player, payload);
+                    if (ServerPlayNetworking.canSend(player, StackSizeLimitSyncPayload.TYPE)) {
+                        ServerPlayNetworking.send(player, payload);
+                    }
                     
                     // Force refresh client's container and inventory menus dynamically
                     if (player.containerMenu != null) {

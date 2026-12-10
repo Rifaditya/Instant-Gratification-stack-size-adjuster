@@ -22,7 +22,7 @@
             "net.instantgratification.stacksizeadjuster.StackSizeAdjusterFabricClient"
         ],
         "modmenu": [
-            "net.instantgratification.stacksizeadjuster.config.ModMenuIntegration"
+            "net.instantgratification.stacksizeadjuster.client.ModMenuIntegration"
         ]
     },
     "mixins": [

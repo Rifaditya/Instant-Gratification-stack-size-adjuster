@@ -30,9 +30,14 @@ dependencies {
     // Optional GUI Dependencies (compile-only required, runtime-optional for players)
     compileOnly "dev.isxander:yet-another-config-lib:3.9.5+26.2-fabric"
     compileOnly "com.terraformersmc:modmenu:18.0.0-beta.1"
+
+    // Testing
+    testImplementation "org.junit.jupiter:junit-jupiter:5.11.4"
+    testRuntimeOnly "org.junit.platform:junit-platform-launcher"
 }
 
 processResources {
+    filteringCharset = "UTF-8"
     inputs.property "version", project.version
     inputs.property "loader_version", project.fabric_loader_version
     inputs.property "minecraft_version", project.minecraft_version
@@ -58,6 +63,11 @@ java {
 
 tasks.withType(JavaCompile).configureEach {
     it.options.release = 25
+    it.options.encoding = "UTF-8"
+}
+
+test {
+    useJUnitPlatform()
 }
 
 jar {
@@ -101,6 +111,13 @@ afterEvaluate {
                             into rootArchive
                         }
                     }
+                    def mcArchiveDir = file("../Archive Jar of all versions/MC ${project.minecraft_version}")
+                    mcArchiveDir.mkdirs()
+                    copy {
+                        from jarFile
+                        into mcArchiveDir
+                    }
+                    println "[DEPLOY-POINT-1B] Copied ${jarFile.name} to version archive: ${mcArchiveDir.canonicalPath}"
 
                     // Point 2: Central Release Hub Archives
                     File hubCandidate = projectDir

@@ -4,6 +4,7 @@ import net.fabricmc.api.ModInitializer;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
 import net.fabricmc.fabric.api.networking.v1.PayloadTypeRegistry;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayConnectionEvents;
+import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
 import net.fabricmc.loader.api.FabricLoader;
 import net.dasik.social.api.gamerule.DynamicGameRuleManager;
 import net.minecraft.world.level.gamerules.GameRule;
@@ -33,7 +34,6 @@ public class StackSizeAdjusterFabric implements ModInitializer {
 
     @Override
     public void onInitialize() {
-        net.instantgratification.stacksizeadjuster.util.ModVersionGuard.checkClass("Stack Size Adjuster", "net.minecraft.world.item.ItemStack");
         LOGGER.info("Instant Gratification: Stack Size Adjuster Initialized");
 
         // Load config baseline template
@@ -67,13 +67,15 @@ public class StackSizeAdjusterFabric implements ModInitializer {
         // Register Payload S2C
         PayloadTypeRegistry.clientboundPlay().register(StackSizeLimitSyncPayload.TYPE, StackSizeLimitSyncPayload.CODEC);
 
-        // Sync limits to client when player joins the world
+        // Sync limits to modded clients when player joins the world (vanilla clients omit optional S2C channel)
         ServerPlayConnectionEvents.JOIN.register((handler, sender, server) -> {
-            sender.sendPacket(new StackSizeLimitSyncPayload(
-                StackSizeManager.getLimit64(),
-                StackSizeManager.getLimit16(),
-                StackSizeManager.getLimit1()
-            ));
+            if (ServerPlayNetworking.canSend(handler, StackSizeLimitSyncPayload.TYPE)) {
+                sender.sendPacket(new StackSizeLimitSyncPayload(
+                    StackSizeManager.getLimit64(),
+                    StackSizeManager.getLimit16(),
+                    StackSizeManager.getLimit1()
+                ));
+            }
         });
 
         // Initialize/update active limits on server starting

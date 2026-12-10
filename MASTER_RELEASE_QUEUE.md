@@ -9,7 +9,7 @@
 
 | Target MC | Generational Era | Live on Platforms | Next Queued Version | Status & Cadence Action | Feature Highlights / Notes |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| **MC 26.3** | Modern Lead | `1.4.18+26.3` | `(Up to date)` | 🟢 **Up to Date** | Snapshot-6 port targeting Fabric Loader 0.19.3. |
+| **MC 26.3** | Modern Lead | `1.4.18+26.3` | `1.4.19+26.3` | 🟢 **Ready to Publish** | Fixed 26.3 `/give` crash (`BL-SZA-009`), dedicated-server sidedness, and `mavenLocal` POM. |
 | **MC 26.2** | Modern Predecessor | `1.4.18+26.2` | `1.4.19+26.2` | 🟢 **Ready to Publish** | Added `#c:stack_size_exempt` conventional item tag support. |
 | **MC 26.1.2** | Modern Predecessor | *(Unreleased)* | `1.4.19+26.1.2` | 🟢 **Ready to Publish** | Parity with 1.4.19+26.2 feature set. |
 | **MC 1.21.11** | Legacy Anchor | *(Unreleased)* | `1.0.0+1.21.11` | 🟢 **Ready to Publish** | Ground-zero port with DataComponents unclamp (`1.0.1+1.21.11` queued next). |
