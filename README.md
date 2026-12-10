@@ -108,7 +108,7 @@ Join my official Discord community for development updates, test builds, and fee
 > You are fully welcome to include this mod in any modpack! The mod file must be downloaded directly through official distribution channels (**Modrinth** or **CurseForge**). Re-uploading or mirroring the JAR to third-party scraper sites or unauthorized launchers is strictly prohibited.
 > <br><br>
 > **⚖️ License & Fork Guidelines (No Zero-Change Re-uploads):**<br>
-> This project is open-source under [**DSRL v1.0**](https://rifaditya.github.io/DSRL/). You are free to inspect the code, learn from it, and fork it for genuine modifications or substantial feature additions under **DSRL v1.0** with proper attribution.<br>
+> This project is source-available under [**DSRL v1.0**](https://rifaditya.github.io/DSRL/). You are free to inspect the code, learn from it, and fork it for genuine modifications or substantial feature additions under **DSRL v1.0** with proper attribution.<br>
 > **Straight 1:1 re-uploads, clone forks without meaningful functional additions, or re-publishing identical builds under different project names are strictly forbidden.**
 
 ---
