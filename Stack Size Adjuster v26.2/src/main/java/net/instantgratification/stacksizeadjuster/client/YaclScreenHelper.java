@@ -1,13 +1,20 @@
-package net.instantgratification.stacksizeadjuster.config;
+package net.instantgratification.stacksizeadjuster.client;
 
-// Verified against: YaclScreenHelper.java (YACL 3.9.5)
 import com.terraformersmc.modmenu.api.ConfigScreenFactory;
-import dev.isxander.yacl3.api.*;
+import dev.isxander.yacl3.api.ConfigCategory;
+import dev.isxander.yacl3.api.Option;
+import dev.isxander.yacl3.api.OptionDescription;
+import dev.isxander.yacl3.api.OptionGroup;
+import dev.isxander.yacl3.api.YetAnotherConfigLib;
 import dev.isxander.yacl3.api.controller.IntegerFieldControllerBuilder;
 import dev.isxander.yacl3.gui.controllers.slider.IntegerSliderController;
+import net.fabricmc.api.EnvType;
+import net.fabricmc.api.Environment;
+import net.instantgratification.stacksizeadjuster.config.StackSizeConfig;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.Component;
 
+@Environment(EnvType.CLIENT)
 public class YaclScreenHelper {
     public static ConfigScreenFactory<?> createScreen() {
         return YaclScreenHelper::buildScreen;
@@ -22,8 +29,6 @@ public class YaclScreenHelper {
                 .name(Component.translatable("config.stacksizeadjuster.category.general"))
                 .group(OptionGroup.createBuilder()
                     .name(Component.translatable("config.stacksizeadjuster.group.categories"))
-
-                    // Items 64 category
                     .option(Option.<Integer>createBuilder()
                         .name(Component.translatable("config.stacksizeadjuster.option.limit_64"))
                         .description(val -> {
@@ -43,8 +48,6 @@ public class YaclScreenHelper {
                         )
                         .build()
                     )
-
-                    // Items 16 category
                     .option(Option.<Integer>createBuilder()
                         .name(Component.translatable("config.stacksizeadjuster.option.limit_16"))
                         .description(val -> {
@@ -64,8 +67,6 @@ public class YaclScreenHelper {
                         )
                         .build()
                     )
-
-                    // Items 1 category
                     .option(Option.<Integer>createBuilder()
                         .name(Component.translatable("config.stacksizeadjuster.option.limit_1"))
                         .description(val -> {
@@ -85,13 +86,10 @@ public class YaclScreenHelper {
                         )
                         .build()
                     )
-
                     .build()
                 )
                 .group(OptionGroup.createBuilder()
                     .name(Component.translatable("config.stacksizeadjuster.group.container_drops"))
- 
-                    // Max Drop Entities
                     .option(Option.<Integer>createBuilder()
                         .name(Component.translatable("config.stacksizeadjuster.option.max_drop_entities"))
                         .description(OptionDescription.of(Component.translatable("config.stacksizeadjuster.option.max_drop_entities.description")))
@@ -103,7 +101,6 @@ public class YaclScreenHelper {
                         .customController(opt -> new IntegerSliderController(opt, 1, 64, 1))
                         .build()
                     )
- 
                     .build()
                 )
                 .build()

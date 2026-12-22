@@ -93,13 +93,15 @@ public class StackSizeAdjusterFabric implements ModInitializer {
         // Register payload via PayloadTypeRegistry.playS2C().register(...)
         PayloadTypeRegistry.playS2C().register(StackSizeLimitSyncPayload.TYPE, StackSizeLimitSyncPayload.CODEC);
 
-        // Send sync payload on ServerPlayConnectionEvents.JOIN
+        // Send sync payload on ServerPlayConnectionEvents.JOIN (vanilla clients omit optional S2C channel)
         ServerPlayConnectionEvents.JOIN.register((handler, sender, server) -> {
-            sender.sendPacket(new StackSizeLimitSyncPayload(
-                StackSizeManager.getLimit64(),
-                StackSizeManager.getLimit16(),
-                StackSizeManager.getLimit1()
-            ));
+            if (ServerPlayNetworking.canSend(handler, StackSizeLimitSyncPayload.TYPE)) {
+                sender.sendPacket(new StackSizeLimitSyncPayload(
+                    StackSizeManager.getLimit64(),
+                    StackSizeManager.getLimit16(),
+                    StackSizeManager.getLimit1()
+                ));
+            }
         });
 
         // Synchronize on ServerLifecycleEvents.SERVER_STARTED
@@ -131,7 +133,9 @@ public class StackSizeAdjusterFabric implements ModInitializer {
             StackSizeManager.getLimit1()
         );
         for (ServerPlayer player : server.getPlayerList().getPlayers()) {
-            ServerPlayNetworking.send(player, payload);
+            if (ServerPlayNetworking.canSend(player, StackSizeLimitSyncPayload.TYPE)) {
+                ServerPlayNetworking.send(player, payload);
+            }
         }
     }
 }

@@ -10,11 +10,11 @@
 | Target MC | Generational Era | Live on Platforms | Next Queued Version | Status & Cadence Action | Feature Highlights / Notes |
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | **MC 26.3** | Modern Lead | `1.4.18+26.3` | `1.4.19+26.3` | 🟢 **Ready to Publish** | Fixed 26.3 `/give` crash (`BL-SZA-009`), dedicated-server sidedness, and `mavenLocal` POM. |
-| **MC 26.2** | Modern Predecessor | `1.4.18+26.2` | `1.4.19+26.2` | 🟢 **Ready to Publish** | Added `#c:stack_size_exempt` conventional item tag support. |
-| **MC 26.1.2** | Modern Predecessor | *(Unreleased)* | `1.4.19+26.1.2` | 🟢 **Ready to Publish** | Parity with 1.4.19+26.2 feature set. |
-| **MC 1.21.11** | Legacy Anchor | *(Unreleased)* | `1.0.0+1.21.11` | 🟢 **Ready to Publish** | Ground-zero port with DataComponents unclamp (`1.0.1+1.21.11` queued next). |
-| **MC 1.21.1** | Legacy Anchor | *(Unreleased)* | `1.0.0+1.21.1` | 🟢 **Ready to Publish** | Java 21 Loom port with DataComponents unclamp (`1.0.1+1.21.1` queued next). |
-| **MC 1.20.1** | Legacy Anchor | *(Unreleased)* | `1.0.0+1.20.1` | 🟢 **Ready to Publish** | Java 17 Ground-zero port (`1.0.1+1.20.1` queued next). |
+| **MC 26.2** | Modern Predecessor | `1.4.19+26.2` | `1.4.20+26.2` | 🟢 **Ready to Publish** | Purged `ModVersionGuard`, `client/` isolation, S2C & vanilla-client guards, Pillar 5 tests (`BL-SZA-010`). |
+| **MC 26.1.2** | Modern Predecessor | `1.4.19+26.1.2` | `1.4.20+26.1.2` | 🟢 **Ready to Publish** | Purged `ModVersionGuard`, `client/` isolation, S2C & vanilla-client guards, Pillar 5 tests (`BL-SZA-010`). |
+| **MC 1.21.11** | Legacy Anchor | `1.0.1+1.21.11` | `1.0.2+1.21.11` | 🟢 **Ready to Publish** | `client/` isolation, purged reflection, S2C & vanilla-client guards, Pillar 5 tests (`BL-SZA-010`). |
+| **MC 1.21.1** | Legacy Anchor | `1.0.1+1.21.1` | `1.0.2+1.21.1` | 🟢 **Ready to Publish** | `client/` isolation, purged reflection, S2C & vanilla-client guards, Pillar 5 tests (`BL-SZA-010`). |
+| **MC 1.20.1** | Legacy Anchor | `1.0.1+1.20.1` | `1.0.2+1.20.1` | 🟢 **Ready to Publish** | `client/` isolation, purged reflection, S2C & vanilla-client guards, Pillar 5 tests (`BL-SZA-010`). |
 
 ---
 

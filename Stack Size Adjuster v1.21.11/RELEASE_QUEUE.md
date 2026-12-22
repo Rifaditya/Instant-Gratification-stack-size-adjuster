@@ -4,5 +4,6 @@ This file tracks release candidates for Minecraft 1.21.11.
 
 ## 🚀 Published & Backlog Queue
 
+- [ ] **1.0.2+1.21.11** - **Dedicated-Server Sidedness, Reflection Cleanup & Vanilla-Client Compatibility (BL-SZA-010):** Moved `ItemCountRenderer` and `ModMenuIntegration` to `client/` (`@Environment(EnvType.CLIENT)`), removed unused `Class.forName` reflection in `ModMenuIntegration`, guarded optional S2C packet sends with `ServerPlayNetworking.canSend(...)`, replaced bare `Component.translatable(...)` calls with `Component.translatableWithFallback(...)`, fixed `/give` multi-player success key, added DSRL-1.0 manifest metadata, and added Pillar 5 JUnit 5 contract tests (`8/8` passing).
 - [x] **`1.0.1+1.21.11`** (2026-09-24) - Dasik Library Integration (DynamicGameRuleManager, SocialLinks)
 - [x] **`1.0.0+1.21.11`** (2026-09-23) - Initial MC 1.21.11 Release. - Ground-zero port with DataComponents MAX_STACK_SIZE unclamp, StreamCodec networking, and compact count rendering.

@@ -15,13 +15,21 @@ import java.util.Collection;
 // Verified against: GiveCommand.java (1.20.1)
 public class GiveCommandHelper {
     public static int giveItem(CommandSourceStack source, ItemInput input, Collection<ServerPlayer> players, int count) throws CommandSyntaxException {
+        if (count <= 0 || players == null || players.isEmpty()) {
+            return 0;
+        }
         ItemStack prototypeItemStack = input.createItemStack(count, false);
         int maxStackSize = prototypeItemStack.getMaxStackSize();
         long maxAllowedCountLong = (long) maxStackSize * 100;
         
         if (count > maxAllowedCountLong) {
             int displayCount = (int) Math.min(maxAllowedCountLong, Integer.MAX_VALUE);
-            source.sendFailure(Component.translatable("commands.give.failed.toomanyitems", displayCount, prototypeItemStack.getDisplayName()));
+            source.sendFailure(Component.translatableWithFallback(
+                "commands.give.failed.toomanyitems",
+                "Cannot give more than %s of %s",
+                displayCount,
+                prototypeItemStack.getDisplayName()
+            ));
             return 0;
         }
         
@@ -50,9 +58,21 @@ public class GiveCommandHelper {
         }
         
         if (players.size() == 1) {
-            source.sendSuccess(() -> Component.translatable("commands.give.success.single", count, prototypeItemStack.getDisplayName(), players.iterator().next().getDisplayName()), true);
+            source.sendSuccess(() -> Component.translatableWithFallback(
+                "commands.give.success.single",
+                "Gave %s %s to %s",
+                count,
+                prototypeItemStack.getDisplayName(),
+                players.iterator().next().getDisplayName()
+            ), true);
         } else {
-            source.sendSuccess(() -> Component.translatable("commands.give.success.multiple", count, prototypeItemStack.getDisplayName(), players.size()), true);
+            source.sendSuccess(() -> Component.translatableWithFallback(
+                "commands.give.success.multiple",
+                "Gave %s %s to %s players",
+                count,
+                prototypeItemStack.getDisplayName(),
+                players.size()
+            ), true);
         }
         return players.size();
     }

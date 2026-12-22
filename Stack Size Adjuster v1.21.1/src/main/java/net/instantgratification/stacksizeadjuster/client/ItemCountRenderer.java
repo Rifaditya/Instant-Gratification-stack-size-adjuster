@@ -1,10 +1,13 @@
-package net.instantgratification.stacksizeadjuster.util;
+package net.instantgratification.stacksizeadjuster.client;
 
 import com.mojang.blaze3d.vertex.PoseStack;
+import net.fabricmc.api.EnvType;
+import net.fabricmc.api.Environment;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.world.item.ItemStack;
 
+@Environment(EnvType.CLIENT)
 public class ItemCountRenderer {
 
     public static String formatCount(int count) {

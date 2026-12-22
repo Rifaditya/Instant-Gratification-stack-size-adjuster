@@ -16,7 +16,7 @@ repositories {
     maven { url "https://maven.fabricmc.net/" }
     maven { url "https://maven.terraformersmc.com/releases/" }
     flatDir {
-        dirs 'e:/Minecraft Project/Dasik Library v1.21.11/Archive Jar of all versions/MC 1.21.11'
+        dirs 'e:/Minecraft Project/minecraft-mod-release-hub/archives/Dasik Library'
     }
 }
 
@@ -36,6 +36,7 @@ dependencies {
 }
 
 processResources {
+    filteringCharset = "UTF-8"
     inputs.property "version", project.version
     inputs.property "loader_version", project.fabric_loader_version
     inputs.property "minecraft_version", project.minecraft_version
@@ -65,6 +66,12 @@ java {
 
 jar {
     archiveBaseName = project.archives_base_name
+    manifest {
+        attributes(
+            'Implementation-License': 'DSRL-1.0',
+            'License-URL': 'https://github.com/Rifaditya/dasik-license/blob/main/DSRL-1.0.md'
+        )
+    }
     from("LICENSE") {
         rename "LICENSE_${project.archives_base_name}", "LICENSE"
     }

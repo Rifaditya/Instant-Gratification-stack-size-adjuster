@@ -1,6 +1,6 @@
 package net.instantgratification.stacksizeadjuster.mixin.client;
 
-import net.instantgratification.stacksizeadjuster.util.ItemCountRenderer;
+import net.instantgratification.stacksizeadjuster.client.ItemCountRenderer;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.world.item.ItemStack;

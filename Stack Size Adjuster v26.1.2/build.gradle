@@ -30,9 +30,14 @@ dependencies {
     // Optional GUI Dependencies (compile-only required, runtime-optional for players)
     compileOnly "dev.isxander:yet-another-config-lib:3.9.5+26.2-fabric"
     compileOnly "com.terraformersmc:modmenu:18.0.0-beta.1"
+
+    // Testing
+    testImplementation "org.junit.jupiter:junit-jupiter:5.11.4"
+    testRuntimeOnly "org.junit.platform:junit-platform-launcher"
 }
 
 processResources {
+    filteringCharset = "UTF-8"
     inputs.property "version", project.version
     inputs.property "loader_version", project.fabric_loader_version
     inputs.property "minecraft_version", project.minecraft_version
@@ -60,9 +65,20 @@ java {
 
 tasks.withType(JavaCompile).configureEach {
     it.options.release = 25
+    it.options.encoding = "UTF-8"
+}
+
+test {
+    useJUnitPlatform()
 }
 
 jar {
+    manifest {
+        attributes(
+            'Implementation-License': 'DSRL-1.0',
+            'License-URL': 'https://github.com/Rifaditya/dasik-license/blob/main/DSRL-1.0.md'
+        )
+    }
     from("LICENSE") {
         rename { "${it}_${project.archives_base_name}" }
     }
@@ -152,6 +168,22 @@ afterEvaluate {
                             }
                             println "[DEPLOY-POINT-3] Copied ${jarFile.name} to external vault: ${vaultDir.canonicalPath}"
                         }
+                    }
+
+                    // Point 4: Modrinth App Profile mods directory
+                    File profileDir = new File("C:/Users/fmrif/AppData/Roaming/ModrinthApp/profiles/Fabric 26.1.2/mods")
+                    if (profileDir.exists()) {
+                        profileDir.listFiles().each { file ->
+                            if (file.name.startsWith("${project.archives_base_name}-") && file.name.endsWith(".jar") && !file.name.equals(jarFile.name)) {
+                                file.delete()
+                                println "[DEPLOY-POINT-4] Purged old version from test profile: ${file.name}"
+                            }
+                        }
+                        copy {
+                            from jarFile
+                            into profileDir
+                        }
+                        println "[DEPLOY-POINT-4] Deployed ${jarFile.name} to test profile: ${profileDir.canonicalPath}"
                     }
                 }
             }

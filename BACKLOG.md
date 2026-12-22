@@ -16,7 +16,6 @@ This file tracks planned features, technical refinements, performance optimizati
 | [`BL-SZA-005`](tickets/BL-SZA-005.md) | `[TECH_DEBT]` | Scaffold Anchor 7: Stack Size Adjuster v26.x (rolling 26.3+) | `[MEDIUM]` | Multi-Version Parity | `📌 DEFERRED` | [View Ticket](tickets/BL-SZA-005.md) |
 | [`BL-SZA-006`](tickets/BL-SZA-006.md) | `[TECH_DEBT]` | Wiki Audit & Update to Latest Version: Stack Size Adjuster | `[MEDIUM]` | `All Anchors` | `📌 DEFERRED` | [View Ticket](tickets/BL-SZA-006.md) |
 | [`BL-SZA-008`](tickets/BL-SZA-008.md) | `[TECH_DEBT]` | Adopt Per-Mod Advancement-Triggered Early Access Support Prompt (`DasikPromptRegistry`) | `[MEDIUM]` | `Opportunistic Per-Mod` | `📌 DEFERRED` | [View Ticket](tickets/BL-SZA-008.md) |
-| [`BL-SZA-010`](tickets/BL-SZA-010.md) | `[TECH_DEBT]` | Purge `ModVersionGuard`, Isolate `ItemCountRenderer` Client Sidedness & Guard S2C Sync on `26.1.2`/`26.2` | `[MEDIUM]` | `26.1.2`, `26.2` *(1.20.1–1.21.11 audit)* | `📌 DEFERRED` | [View Ticket](tickets/BL-SZA-010.md) |
 
 ---
 

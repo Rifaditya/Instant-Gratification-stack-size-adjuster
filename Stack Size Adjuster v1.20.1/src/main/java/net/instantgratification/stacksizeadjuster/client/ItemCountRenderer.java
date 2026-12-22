@@ -1,10 +1,13 @@
-package net.instantgratification.stacksizeadjuster.util;
+package net.instantgratification.stacksizeadjuster.client;
 
+import com.mojang.blaze3d.vertex.PoseStack;
+import net.fabricmc.api.EnvType;
+import net.fabricmc.api.Environment;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.world.item.ItemStack;
-import org.joml.Matrix3x2fStack;
 
+@Environment(EnvType.CLIENT)
 public class ItemCountRenderer {
 
     public static String formatCount(int count) {
@@ -28,18 +31,18 @@ public class ItemCountRenderer {
             if (textWidth > maxAllowedWidth) {
                 float scale = maxAllowedWidth / textWidth;
 
-                Matrix3x2fStack pose = graphics.pose();
-                pose.pushMatrix();
+                PoseStack pose = graphics.pose();
+                pose.pushPose();
 
                 float targetRight = x + 17;
                 float targetBottom = y + 9;
 
-                pose.translate(targetRight, targetBottom);
-                pose.scale(scale, scale);
+                pose.translate(targetRight, targetBottom, 200.0f);
+                pose.scale(scale, scale, 1.0f);
 
                 graphics.drawString(font, amount, -textWidth, 0, 16777215, true);
 
-                pose.popMatrix();
+                pose.popPose();
             } else {
                 graphics.drawString(font, amount, x + 17 - textWidth, y + 9, 16777215, true);
             }

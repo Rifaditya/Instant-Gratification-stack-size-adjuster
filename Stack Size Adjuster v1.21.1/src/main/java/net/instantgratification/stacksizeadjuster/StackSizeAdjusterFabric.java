@@ -47,7 +47,7 @@ public class StackSizeAdjusterFabric implements ModInitializer {
         // Register Dynamic GameRules with custom category and translations via Dasik Library
         CUSTOM_CATEGORY = DynamicGameRuleManager.registerCategory(
             ResourceLocation.fromNamespaceAndPath(MOD_ID, MOD_ID),
-            Component.translatable("gamerule.category.stacksizeadjuster").withStyle(ChatFormatting.BOLD, ChatFormatting.YELLOW)
+            Component.translatableWithFallback("gamerule.category.stacksizeadjuster", "Stack Size Adjuster").withStyle(ChatFormatting.BOLD, ChatFormatting.YELLOW)
         );
 
         ITEMS_64_LIMIT = DynamicGameRuleManager.integerRule(MOD_ID + ":items_64_limit", CUSTOM_CATEGORY, StackSizeConfig.get().items64Limit)
@@ -77,13 +77,15 @@ public class StackSizeAdjusterFabric implements ModInitializer {
         // Register payload via PayloadTypeRegistry.playS2C().register(...)
         PayloadTypeRegistry.playS2C().register(StackSizeLimitSyncPayload.TYPE, StackSizeLimitSyncPayload.CODEC);
 
-        // Send sync payload on ServerPlayConnectionEvents.JOIN
+        // Send sync payload on ServerPlayConnectionEvents.JOIN (vanilla clients omit optional S2C channel)
         ServerPlayConnectionEvents.JOIN.register((handler, sender, server) -> {
-            sender.sendPacket(new StackSizeLimitSyncPayload(
-                StackSizeManager.getLimit64(),
-                StackSizeManager.getLimit16(),
-                StackSizeManager.getLimit1()
-            ));
+            if (ServerPlayNetworking.canSend(handler, StackSizeLimitSyncPayload.TYPE)) {
+                sender.sendPacket(new StackSizeLimitSyncPayload(
+                    StackSizeManager.getLimit64(),
+                    StackSizeManager.getLimit16(),
+                    StackSizeManager.getLimit1()
+                ));
+            }
         });
 
         // Periodic sync in case gamerules are changed via in-game commands
@@ -131,7 +133,9 @@ public class StackSizeAdjusterFabric implements ModInitializer {
             StackSizeManager.getLimit1()
         );
         for (ServerPlayer player : server.getPlayerList().getPlayers()) {
-            ServerPlayNetworking.send(player, payload);
+            if (ServerPlayNetworking.canSend(player, StackSizeLimitSyncPayload.TYPE)) {
+                ServerPlayNetworking.send(player, payload);
+            }
             if (player.containerMenu != null) player.containerMenu.broadcastFullState();
             if (player.inventoryMenu != null && player.containerMenu != player.inventoryMenu) player.inventoryMenu.broadcastFullState();
         }
