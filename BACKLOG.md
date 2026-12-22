@@ -11,7 +11,6 @@ This file tracks planned features, technical refinements, performance optimizati
 
 | ID | Category | Title | Priority | Target Version | Status | Specification |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| [`BL-SZA-007`](tickets/BL-SZA-007.md) | `[FEATURE]` | Built-In Data-Driven Stew Stacking (Fold Stew Stacker Addon into Core) | `[HIGH]` | `All Anchors` | `📌 DEFERRED` | [View Ticket](tickets/BL-SZA-007.md) |
 | [`BL-SZA-004`](tickets/BL-SZA-004.md) | `[GOVERNANCE]` | Storefront Reconciliation: Align Mod Pages with Current Public Release | `[HIGH]` | `Platform Pages` | `📌 DEFERRED` | [View Ticket](tickets/BL-SZA-004.md) |
 | [`BL-SZA-005`](tickets/BL-SZA-005.md) | `[TECH_DEBT]` | Scaffold Anchor 7: Stack Size Adjuster v26.x (rolling 26.3+) | `[MEDIUM]` | Multi-Version Parity | `📌 DEFERRED` | [View Ticket](tickets/BL-SZA-005.md) |
 | [`BL-SZA-006`](tickets/BL-SZA-006.md) | `[TECH_DEBT]` | Wiki Audit & Update to Latest Version: Stack Size Adjuster | `[MEDIUM]` | `All Anchors` | `📌 DEFERRED` | [View Ticket](tickets/BL-SZA-006.md) |

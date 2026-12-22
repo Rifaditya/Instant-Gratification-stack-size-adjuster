@@ -10,7 +10,7 @@ public class StackSizeAdjusterFabricClient implements ClientModInitializer {
     public void onInitializeClient() {
         ClientPlayNetworking.registerGlobalReceiver(StackSizeLimitSyncPayload.TYPE, (payload, context) -> {
             context.client().execute(() -> {
-                StackSizeManager.setClientLimits(payload.limit64(), payload.limit16(), payload.limit1());
+                StackSizeManager.setClientLimits(payload.limit64(), payload.limit16(), payload.limit1(), payload.stewLimit());
                 if (context.player() != null && context.player().containerMenu != null) {
                     context.player().containerMenu.broadcastFullState();
                 }

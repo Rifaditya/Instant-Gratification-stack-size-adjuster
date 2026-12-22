@@ -30,6 +30,7 @@ public class StackSizeAdjusterFabric implements ModInitializer {
     public static GameRule<Integer> ITEMS_64_LIMIT;
     public static GameRule<Integer> ITEMS_16_LIMIT;
     public static GameRule<Integer> ITEMS_1_LIMIT;
+    public static GameRule<Integer> STEW_LIMIT;
     public static GameRule<Integer> MAX_DROP_ENTITIES;
 
     public static int maxDropEntities = 8;
@@ -37,6 +38,9 @@ public class StackSizeAdjusterFabric implements ModInitializer {
     @Override
     public void onInitialize() {
         LOGGER.info("Instant Gratification: Stack Size Adjuster Initialized (1.21.11)");
+        if (FabricLoader.getInstance().isModLoaded("stew-stacker-addon")) {
+            LOGGER.warn("Detected legacy 'stew-stacker-addon'. Stew and soup stacking is now built into Stack Size Adjuster (stack-size-adjuster:stew_limit); you can safely remove stew-stacker-addon.");
+        }
         StackSizeSupport.logSupportNotice();
 
         // Load config baseline template
@@ -64,6 +68,12 @@ public class StackSizeAdjusterFabric implements ModInitializer {
             .range(1, Integer.MAX_VALUE)
             .register();
 
+        STEW_LIMIT = DynamicGameRuleManager.integerRule(MOD_ID + ":stew_limit", CUSTOM_CATEGORY, StackSizeConfig.get().stewLimit)
+            .name("Stew Limit")
+            .description("Maximum stack size for stews and soups (#stack-size-adjuster:stews). Default: 16")
+            .range(1, Integer.MAX_VALUE)
+            .register();
+
         MAX_DROP_ENTITIES = DynamicGameRuleManager.integerRule(MOD_ID + ":max_drop_entities", CUSTOM_CATEGORY, StackSizeConfig.get().maxDropEntities)
             .name("Max Drop Entities")
             .description("Maximum item entities spawned per inventory slot when broken.")
@@ -86,6 +96,11 @@ public class StackSizeAdjusterFabric implements ModInitializer {
             broadcastSync(server);
         });
 
+        GameRuleEvents.changeCallback(STEW_LIMIT).register((val, server) -> {
+            StackSizeManager.setLimit("stew_limit", val, server);
+            broadcastSync(server);
+        });
+
         GameRuleEvents.changeCallback(MAX_DROP_ENTITIES).register((val, server) -> {
             maxDropEntities = val;
         });
@@ -99,7 +114,8 @@ public class StackSizeAdjusterFabric implements ModInitializer {
                 sender.sendPacket(new StackSizeLimitSyncPayload(
                     StackSizeManager.getLimit64(),
                     StackSizeManager.getLimit16(),
-                    StackSizeManager.getLimit1()
+                    StackSizeManager.getLimit1(),
+                    StackSizeManager.getStewLimit()
                 ));
             }
         });
@@ -114,14 +130,16 @@ public class StackSizeAdjusterFabric implements ModInitializer {
                 rules.set(ITEMS_64_LIMIT, StackSizeConfig.get().items64Limit, server);
                 rules.set(ITEMS_16_LIMIT, StackSizeConfig.get().items16Limit, server);
                 rules.set(ITEMS_1_LIMIT, StackSizeConfig.get().items1Limit, server);
+                rules.set(STEW_LIMIT, StackSizeConfig.get().stewLimit, server);
                 rules.set(MAX_DROP_ENTITIES, StackSizeConfig.get().maxDropEntities, server);
             }
 
             int l64 = rules.get(ITEMS_64_LIMIT);
             int l16 = rules.get(ITEMS_16_LIMIT);
             int l1 = rules.get(ITEMS_1_LIMIT);
+            int stew = rules.get(STEW_LIMIT);
             maxDropEntities = rules.get(MAX_DROP_ENTITIES);
-            StackSizeManager.setLimits(l64, l16, l1, server);
+            StackSizeManager.setLimits(l64, l16, l1, stew, server);
         });
     }
 
@@ -130,7 +148,8 @@ public class StackSizeAdjusterFabric implements ModInitializer {
         StackSizeLimitSyncPayload payload = new StackSizeLimitSyncPayload(
             StackSizeManager.getLimit64(),
             StackSizeManager.getLimit16(),
-            StackSizeManager.getLimit1()
+            StackSizeManager.getLimit1(),
+            StackSizeManager.getStewLimit()
         );
         for (ServerPlayer player : server.getPlayerList().getPlayers()) {
             if (ServerPlayNetworking.canSend(player, StackSizeLimitSyncPayload.TYPE)) {

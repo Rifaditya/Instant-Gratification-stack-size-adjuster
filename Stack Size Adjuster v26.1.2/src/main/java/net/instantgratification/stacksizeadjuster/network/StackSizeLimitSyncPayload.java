@@ -6,7 +6,7 @@ import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 import net.minecraft.resources.Identifier;
 
-public record StackSizeLimitSyncPayload(int limit64, int limit16, int limit1) implements CustomPacketPayload {
+public record StackSizeLimitSyncPayload(int limit64, int limit16, int limit1, int stewLimit) implements CustomPacketPayload {
     public static final CustomPacketPayload.Type<StackSizeLimitSyncPayload> TYPE = new CustomPacketPayload.Type<>(
         Identifier.fromNamespaceAndPath("stack-size-adjuster", "sync_limit")
     );
@@ -18,6 +18,8 @@ public record StackSizeLimitSyncPayload(int limit64, int limit16, int limit1) im
         StackSizeLimitSyncPayload::limit16,
         ByteBufCodecs.VAR_INT,
         StackSizeLimitSyncPayload::limit1,
+        ByteBufCodecs.VAR_INT,
+        StackSizeLimitSyncPayload::stewLimit,
         StackSizeLimitSyncPayload::new
     );
 

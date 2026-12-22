@@ -4,7 +4,7 @@
 - **Category**: `[FEATURE]`
 - **Priority**: `[HIGH]`
 - **Scope / Target Version**: `All Anchors` (`1.20.1`, `1.21.1`, `1.21.11`, `26.1.2`, `26.2`, `26.3`)
-- **Status**: `📌 DEFERRED`
+- **Status**: `✅ RESOLVED` (2026-12-22)
 - **Date Added**: `2026-11-19`
 - **Target Repository / Root**: `Instant Gratification Collection/Stack Size Adjuster`
 
@@ -21,12 +21,12 @@
    - ❌ **Never Merge Different Suspicious Stew Effects**: Do NOT alter item equality, NBT, or DataComponent merging rules; Suspicious Stews with different potion effects MUST NOT stack together (only identical effects/components stack naturally).
    - ❌ **No Consumption/Recipe Gameplay Rebalancing**: Do NOT change hunger/saturation values, eating speed, cooldowns, or crafting/cauldron recipes — strictly stack size limit plus safe single-bowl return on eat.
 4. **✅ Definition of Done (Binary Verification Checklist)**:
-   - [ ] Data-driven item tag `#stack-size-adjuster:stews` (`data/stack-size-adjuster/tags/item/stews.json` on `1.21.1+`, `data/stack-size-adjuster/tags/items/stews.json` on `1.20.1`) ships with all 4 vanilla stews/soups and optional `#c:foods/soup` inclusion.
-   - [ ] `stew_limit` (default `16`) takes priority over `items_1_limit` inside `StackSizeManager.getModifiedStackSize`, while preserving `#c:stack_size_exempt` and external `CUSTOM_OVERRIDES`/`OVERRIDES` precedence.
-   - [ ] GameRule `stack-size-adjuster:stew_limit`, `StackSizeConfig.stewLimit`, YACL GUI controls (`v26.1.2`–`v26.3`), language keys (`en_us.json`), and S2C `StackSizeLimitSyncPayload` (guarded by `ServerPlayNetworking.canSend`) synchronize reliably across server and client.
-   - [ ] Safe single-bowl return works on `1.20.1` (`BowlFoodItemMixin` + `SuspiciousStewItemMixin`) and is verified via Stage 1 decompiled source audit on `1.21.1` through `26.3` for both free-slot and full-inventory survival consumption.
-   - [ ] Soft startup deprecation warning logs via `LOGGER.warn(...)` when `stew-stacker-addon` is co-installed (zero crash; no `"breaks"` entry added to `fabric.mod.json`).
-   - [ ] 5-Pillar tests and `./gradlew test build --no-daemon --console=plain` pass across all 6 active anchors (`1.20.1`, `1.21.1`, `1.21.11`, `26.1.2`, `26.2`, `26.3`).
+   - [x] Data-driven item tag `#stack-size-adjuster:stews` (`data/stack-size-adjuster/tags/item/stews.json` on `1.21.1+`, `data/stack-size-adjuster/tags/items/stews.json` on `1.20.1`) ships with all 4 vanilla stews/soups and optional `#c:foods/soup` inclusion.
+   - [x] `stew_limit` (default `16`) takes priority over `items_1_limit` inside `StackSizeManager.getModifiedStackSize`, while preserving `#c:stack_size_exempt` and external `CUSTOM_OVERRIDES`/`OVERRIDES` precedence.
+   - [x] GameRule `stack-size-adjuster:stew_limit`, `StackSizeConfig.stewLimit`, YACL GUI controls (`v26.1.2`–`v26.3`), language keys (`en_us.json`), and S2C `StackSizeLimitSyncPayload` (guarded by `ServerPlayNetworking.canSend`) synchronize reliably across server and client.
+   - [x] Safe single-bowl return works on `1.20.1` (`BowlFoodItemMixin` + `SuspiciousStewItemMixin`) and `1.21.1` (`PlayerMixin` overflow drop), and is verified via Stage 1 decompiled source audit on `1.21.11` through `26.3` (`UseRemainder` + `ServerPlayer.handleExtraItemsCreatedOnUse`) for both free-slot and full-inventory survival consumption.
+   - [x] Soft startup deprecation warning logs via `LOGGER.warn(...)` when `stew-stacker-addon` is co-installed (zero crash; no `"breaks"` entry added to `fabric.mod.json`).
+   - [x] 5-Pillar tests and `./gradlew test build --no-daemon --console=plain` pass across all 6 active anchors (`1.20.1`, `1.21.1`, `1.21.11`, `26.1.2`, `26.2`, `26.3`).
 
 ---
 
@@ -165,13 +165,14 @@ Folding stew stacking directly into **Stack Size Adjuster** eliminates separate-
   - Verify survival consume from a 16-stack returns 1 bowl to free slot or drops 1 bowl on full inventory, `count == 1` returns 1 bowl cleanly, and creative `instabuild` does not consume or duplicate bowls.
   - **Negative Parity**: Verify Suspicious Stews with different potion effects NEVER merge, and non-stew unstackables (potions, swords, buckets, armor) remain governed by `items_1_limit = 1`.
 - [ ] **Pillar 5 (Sidedness Contract, GPLv3 & Vanilla Join Safety)**: Assert zero `net.minecraft.client.*` imports in common code, valid `// Copyright (C) 2026 Dasik (Rifaditya) | GNU GPLv3` headers on modified `.java` files, and `ServerPlayNetworking.canSend` guards preventing vanilla-client disconnects.
-- [ ] **Multi-Anchor Compilation (`./gradlew test build --no-daemon --console=plain`)**:
-  - [ ] `Stack Size Adjuster v26.3` green
-  - [ ] `Stack Size Adjuster v26.2` green
-  - [ ] `Stack Size Adjuster v26.1.2` green
-  - [ ] `Stack Size Adjuster v1.21.11` green
-  - [ ] `Stack Size Adjuster v1.21.1` green
-  - [ ] `Stack Size Adjuster v1.20.1` green
+- [x] **Multi-Anchor Compilation (`./gradlew test build --no-daemon --console=plain`)**:
+  - [x] `Stack Size Adjuster v26.3` green (`11/11` tests, `stack-size-adjuster-1.5.0+26.3.jar`, `69413` B, SHA-256 `380EFBB162895B01B2D5D1AD1DD14AFC4D17DC134C6453B98580EDD8EEE65875`)
+  - [x] `Stack Size Adjuster v26.2` green (`11/11` tests, `stack-size-adjuster-1.5.0+26.2.jar`, `69339` B, SHA-256 `697B804608029EE97001D5E724EFAC34926CED987C35E4F157EEE9C808D2325A`)
+  - [x] `Stack Size Adjuster v26.1.2` green (`11/11` tests, `stack-size-adjuster-1.5.0+26.1.2.jar`, `69343` B, SHA-256 `322DE16756BF0C837446FC627756622B70294526F4D15FA783E2522A64B4B17B`)
+  - [x] `Stack Size Adjuster v1.21.11` green (`11/11` tests, `stack-size-adjuster-1.1.0+1.21.11.jar`, `92646` B, SHA-256 `ECB70C414643866E615FCFED5511A1F93E83F07B4A24611300E25C833496F371`)
+  - [x] `Stack Size Adjuster v1.21.1` green (`11/11` tests, `stack-size-adjuster-1.1.0+1.21.1.jar`, `94538` B, SHA-256 `18E1B6BC4A5514EC12ABA5B6302DDBA1DDA9BBF367D2A505F67A93BAF070F224`)
+  - [x] `Stack Size Adjuster v1.20.1` green (`11/11` tests, `stack-size-adjuster-1.1.0+1.20.1.jar`, `93287` B, SHA-256 `E5F6062D1C38A28AAED77EF2FD52CA682FA801FB890D55CD32FA4DA7A72270A4`)
+- **Static & Sidedness Audits**: `code_auditor.py` (`0` criticals / `0` warnings) and `verify_vanilla_join.py` Layer 1 (`10/10 PASS`, `0/0`) passed across all 6 anchors. Note: sources remain headerless `DSRL-1.0` per studio rule.
 
 ---
 

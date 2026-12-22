@@ -9,7 +9,8 @@
         "DataComponentsMixin",
         "GiveCommandMixin",
         "ItemMixin",
-        "ItemStackMixin"
+        "ItemStackMixin",
+        "PlayerMixin"
     ],
     "injectors": {
         "defaultRequire": 1

@@ -71,6 +71,12 @@ test {
 }
 
 jar {
+    manifest {
+        attributes(
+            'Implementation-License': 'DSRL-1.0',
+            'License-URL': 'https://github.com/Rifaditya/dasik-license/blob/main/DSRL-1.0.md'
+        )
+    }
     from("LICENSE") {
         rename { "${it}_${project.archives_base_name}" }
     }

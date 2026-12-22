@@ -86,6 +86,25 @@ public class YaclScreenHelper {
                         )
                         .build()
                     )
+                    .option(Option.<Integer>createBuilder()
+                        .name(Component.translatable("config.stacksizeadjuster.option.limit_stew"))
+                        .description(val -> {
+                            if (val > 39768215) {
+                                return OptionDescription.of(Component.translatable("config.stacksizeadjuster.option.warning", val));
+                            }
+                            return OptionDescription.of(Component.translatable("config.stacksizeadjuster.option.limit_stew.description"));
+                        })
+                        .binding(
+                            16,
+                            () -> config.stewLimit,
+                            val -> config.stewLimit = val
+                        )
+                        .controller(opt -> IntegerFieldControllerBuilder.create(opt)
+                            .min(1)
+                            .max(Integer.MAX_VALUE)
+                        )
+                        .build()
+                    )
                     .build()
                 )
                 .group(OptionGroup.createBuilder()

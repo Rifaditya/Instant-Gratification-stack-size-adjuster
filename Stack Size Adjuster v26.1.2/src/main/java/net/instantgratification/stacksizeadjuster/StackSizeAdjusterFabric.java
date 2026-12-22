@@ -30,11 +30,15 @@ public class StackSizeAdjusterFabric implements ModInitializer {
     public static GameRule<Integer> ITEMS_64_LIMIT;
     public static GameRule<Integer> ITEMS_16_LIMIT;
     public static GameRule<Integer> ITEMS_1_LIMIT;
+    public static GameRule<Integer> STEW_LIMIT;
     public static GameRule<Integer> MAX_DROP_ENTITIES;
 
     @Override
     public void onInitialize() {
         LOGGER.info("Instant Gratification: Stack Size Adjuster Initialized");
+        if (FabricLoader.getInstance().isModLoaded("stew-stacker-addon")) {
+            LOGGER.warn("Detected legacy 'stew-stacker-addon'. Stew and soup stacking is now built into Stack Size Adjuster (stack-size-adjuster:stew_limit); you can safely remove stew-stacker-addon.");
+        }
 
         // Load config baseline template
         StackSizeConfig.load(FabricLoader.getInstance().getConfigDir());
@@ -58,6 +62,12 @@ public class StackSizeAdjusterFabric implements ModInitializer {
             .range(1, Integer.MAX_VALUE)
             .register();
 
+        STEW_LIMIT = DynamicGameRuleManager.integerRule(MOD_ID + ":stew_limit", CUSTOM_CATEGORY, StackSizeConfig.get().stewLimit)
+            .name("Stew Limit")
+            .description("Maximum stack size for stews and soups (#stack-size-adjuster:stews). Default: 16")
+            .range(1, Integer.MAX_VALUE)
+            .register();
+
         MAX_DROP_ENTITIES = DynamicGameRuleManager.integerRule(MOD_ID + ":max_drop_entities", CUSTOM_CATEGORY, StackSizeConfig.get().maxDropEntities)
             .name("Max Drop Entities")
             .description("Maximum item entities spawned per inventory slot when a container breaks. Vanilla has no cap and spawns thousands of entities for large stacks. Default: 8 (recommended). Set to 1 for maximum performance.")
@@ -73,7 +83,8 @@ public class StackSizeAdjusterFabric implements ModInitializer {
                 sender.sendPacket(new StackSizeLimitSyncPayload(
                     StackSizeManager.getLimit64(),
                     StackSizeManager.getLimit16(),
-                    StackSizeManager.getLimit1()
+                    StackSizeManager.getLimit1(),
+                    StackSizeManager.getStewLimit()
                 ));
             }
         });
@@ -90,13 +101,15 @@ public class StackSizeAdjusterFabric implements ModInitializer {
                 rules.set(ITEMS_64_LIMIT, StackSizeConfig.get().items64Limit, server);
                 rules.set(ITEMS_16_LIMIT, StackSizeConfig.get().items16Limit, server);
                 rules.set(ITEMS_1_LIMIT, StackSizeConfig.get().items1Limit, server);
+                rules.set(STEW_LIMIT, StackSizeConfig.get().stewLimit, server);
                 rules.set(MAX_DROP_ENTITIES, StackSizeConfig.get().maxDropEntities, server);
             }
 
             int l64 = rules.get(ITEMS_64_LIMIT);
             int l16 = rules.get(ITEMS_16_LIMIT);
             int l1 = rules.get(ITEMS_1_LIMIT);
-            StackSizeManager.setLimits(l64, l16, l1, server);
+            int stew = rules.get(STEW_LIMIT);
+            StackSizeManager.setLimits(l64, l16, l1, stew, server);
         });
     }
 }

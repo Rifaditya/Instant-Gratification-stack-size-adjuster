@@ -188,11 +188,13 @@ public class StackSizeAdjusterSidednessContractTest {
         assertTrue(modJson.contains("\"id\": \"stack-size-adjuster\""));
         assertTrue(modJson.contains("\"license\": \"DSRL-1.0\""));
         assertTrue(modJson.contains("\"environment\": \"*\""));
+        assertFalse(modJson.contains("stew-stacker-addon"), "Do not add hard breaks for stew-stacker-addon");
         assertTrue(modJson.contains("net.instantgratification.stacksizeadjuster.client.ModMenuIntegration"));
 
         String fabricMain = Files.readString(Paths.get("src/main/java/net/instantgratification/stacksizeadjuster/StackSizeAdjusterFabric.java"), StandardCharsets.UTF_8);
         String manager = Files.readString(Paths.get("src/main/java/net/instantgratification/stacksizeadjuster/util/StackSizeManager.java"), StandardCharsets.UTF_8);
         assertTrue(fabricMain.contains("ServerPlayNetworking.canSend"), "Join sync must guard against unmodded vanilla clients");
+        assertTrue(fabricMain.contains("stew-stacker-addon"), "Soft deprecation warning for stew-stacker-addon must be present");
         assertTrue(manager.contains("ServerPlayNetworking.canSend"), "Limit broadcast must guard against unmodded vanilla clients");
     }
 }

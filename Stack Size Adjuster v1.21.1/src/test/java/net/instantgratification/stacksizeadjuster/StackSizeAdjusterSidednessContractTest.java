@@ -12,6 +12,7 @@ import java.util.List;
 import java.util.stream.Stream;
 
 import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /**
@@ -98,13 +99,27 @@ public class StackSizeAdjusterSidednessContractTest {
 
     @Test
     @DisplayName("Pillar 5: Manifest & Server-Side Primacy Contract")
-    void testManifestAndServerSidePrimacy() throws IOException {
+    void testManifestAndServerSidePrimacy() throws Exception {
         String modJson = Files.readString(Paths.get("src/main/resources/fabric.mod.json"), StandardCharsets.UTF_8);
         assertTrue(modJson.contains("\"license\": \"DSRL-1.0\""));
         assertTrue(modJson.contains("\"environment\": \"*\""));
+        assertFalse(modJson.contains("stew-stacker-addon"), "Do not add hard breaks for stew-stacker-addon");
         assertTrue(modJson.contains("net.instantgratification.stacksizeadjuster.client.ModMenuIntegration"));
 
         String fabricMain = Files.readString(Paths.get("src/main/java/net/instantgratification/stacksizeadjuster/StackSizeAdjusterFabric.java"), StandardCharsets.UTF_8);
         assertTrue(fabricMain.contains("ServerPlayNetworking.canSend"), "S2C sync must guard against unmodded vanilla clients");
+        assertTrue(fabricMain.contains("stew-stacker-addon"), "Soft deprecation warning for stew-stacker-addon must be present");
+
+        assertNotNull(net.minecraft.world.entity.player.Player.class.getDeclaredMethod(
+            "eat",
+            net.minecraft.world.level.Level.class,
+            net.minecraft.world.item.ItemStack.class,
+            net.minecraft.world.food.FoodProperties.class
+        ));
+        assertNotNull(net.minecraft.world.entity.player.Player.class.getDeclaredMethod(
+            "drop",
+            net.minecraft.world.item.ItemStack.class,
+            boolean.class
+        ));
     }
 }

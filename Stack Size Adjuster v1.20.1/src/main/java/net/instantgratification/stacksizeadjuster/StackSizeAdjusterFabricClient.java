@@ -11,8 +11,9 @@ public class StackSizeAdjusterFabricClient implements ClientModInitializer {
             int l64 = buf.readVarInt();
             int l16 = buf.readVarInt();
             int l1 = buf.readVarInt();
+            int stew = buf.isReadable() ? buf.readVarInt() : StackSizeManager.getStewLimit();
             client.execute(() -> {
-                StackSizeManager.setClientLimits(l64, l16, l1);
+                StackSizeManager.setClientLimits(l64, l16, l1, stew);
                 if (client.player != null && client.player.containerMenu != null) {
                     client.player.containerMenu.broadcastFullState();
                 }

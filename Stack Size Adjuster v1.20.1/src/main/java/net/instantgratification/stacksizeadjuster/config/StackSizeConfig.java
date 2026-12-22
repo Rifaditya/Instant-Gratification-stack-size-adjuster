@@ -29,6 +29,7 @@ public class StackSizeConfig {
     public int items64Limit = 128;
     public int items16Limit = 32;
     public int items1Limit = 1;
+    public int stewLimit = 16;
     public int maxDropEntities = 8;
 
     public static synchronized void load(Path configDir) {
@@ -52,6 +53,9 @@ public class StackSizeConfig {
             if (json.has("items1Limit")) {
                 INSTANCE.items1Limit = json.get("items1Limit").getAsInt();
             }
+            if (json.has("stewLimit")) {
+                INSTANCE.stewLimit = json.get("stewLimit").getAsInt();
+            }
             if (json.has("maxDropEntities")) {
                 INSTANCE.maxDropEntities = json.get("maxDropEntities").getAsInt();
             }
@@ -73,6 +77,7 @@ public class StackSizeConfig {
             json.addProperty("items64Limit", INSTANCE.items64Limit);
             json.addProperty("items16Limit", INSTANCE.items16Limit);
             json.addProperty("items1Limit", INSTANCE.items1Limit);
+            json.addProperty("stewLimit", INSTANCE.stewLimit);
             json.addProperty("maxDropEntities", INSTANCE.maxDropEntities);
 
             try (BufferedWriter writer = Files.newBufferedWriter(tempFile, StandardCharsets.UTF_8)) {

@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.5.0+26.2] - 2026-12-22
+
+### Added
+- I added built-in data-driven stew and soup stacking via the `#stack-size-adjuster:stews` item tag (`minecraft:mushroom_stew`, `minecraft:rabbit_stew`, `minecraft:beetroot_soup`, `minecraft:suspicious_stew`, plus optional `#c:foods/soup`).
+- I added the `stack-size-adjuster:stew_limit` GameRule, `stewLimit` JSON config option (default `16`), YACL GUI field, and 4-integer S2C `StackSizeLimitSyncPayload` synchronization.
+- I added a soft startup warning if legacy `stew-stacker-addon` is still installed so players can remove it safely without crashes.
+
 ## [1.4.20+26.2] - 2026-12-22
 
 ### Fixed
